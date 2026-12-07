@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover signature luxury fragrances at AURA PERFUMES.">
+  <title>AURA PERFUMES | Discover Your Signature</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="site-header"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ART OF FRAGRANCE</p>
+        <h1>Leave a little<br><em>luxury</em> everywhere.</h1>
+        <p>Explore thoughtfully selected fragrances that make every moment unforgettable.</p>
+        <a class="btn btn-gold" href="men.html">Explore collection</a>
+      </div>
+      <div class="hero-visual"><img id="hero-image"
+          src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1000&q=85"
+          alt="Luxury perfume bottle">
+        <div class="hero-caption"><span>01 / 03</span><span>ESSENCE OF ELEGANCE</span></div>
+      </div>
+      <div class="slider-controls"><button id="slide-prev" aria-label="Previous slide">←</button><button id="slide-next"
+          aria-label="Next slide">→</button></div>
+    </section>
+    <section class="section intro-row">
+      <div>
+        <p class="eyebrow">SCENT, WITH INTENTION</p>
+        <h2>Find the fragrance<br>that feels like <em>you.</em></h2>
+      </div>
+      <p class="muted">From fresh everyday notes to rich evening blends, discover scents for every side of your story.
+      </p>
+    </section>
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CURATED FOR YOU</p>
+          <h2>Featured fragrances</h2>
+        </div><a class="text-link" href="men.html">View all products ↗</a>
+      </div>
+      <div id="featured-products" class="product-grid"></div>
+    </section>
+    <section class="collection-banners"><a href="men.html" class="collection-banner men-banner"><span>THE MODERN
+          GENTLEMAN</span>
+        <h2>For Him</h2><b>Explore men’s scents ↗</b>
+      </a><a href="women.html" class="collection-banner women-banner"><span>THE ART OF FEMININITY</span>
+        <h2>For Her</h2><b>Explore women’s scents ↗</b>
+      </a></section>
+    <section class="section newsletter">
+      <p class="eyebrow">THE AURA LETTER</p>
+      <h2>A little luxury in your inbox.</h2>
+      <p class="muted">Be first to discover new arrivals and special offers.</p>
+      <form id="newsletter-form" class="newsletter-form"><input type="email" placeholder="Your email address"
+          required><button class="btn btn-gold">Subscribe</button></form>
+      <p id="newsletter-message" class="form-message"></p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="modal-root"></div>
+  <script src="JS/products.js"></script>
+  <script src="JS/cart.js"></script>
+  <script src="JS/auth.js"></script>
+  <script src="JS/main.js"></script>
+</body>
+
+</html>

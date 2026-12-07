@@ -1,0 +1,150 @@
+.cart-layout,
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, .8fr);
+    gap: 35px;
+    align-items: start
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 115px 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.cart-item img {
+    width: 115px;
+    height: 125px;
+    object-fit: cover
+}
+
+.cart-item h3 {
+    margin: 0 0 8px
+}
+
+.cart-item p {
+    color: var(--muted);
+    margin: 4px 0
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px
+}
+
+.qty-control button,
+.remove-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    padding: 5px 10px;
+    cursor: pointer
+}
+
+.remove-btn {
+    color: #bd655d
+}
+
+.cart-summary {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 25px;
+    position: sticky;
+    top: 100px
+}
+
+.cart-summary h2 {
+    margin-top: 0
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+.summary-total {
+    font-weight: 700;
+    font-size: 1.15rem
+}
+
+.cart-summary .btn {
+    width: 100%;
+    margin-top: 18px
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 45px 20px;
+    border: 1px dashed var(--line)
+}
+
+.checkout-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 28px
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px
+}
+
+.form-grid .wide {
+    grid-column: 1/-1
+}
+
+.checkout-form .btn {
+    margin-top: 15px
+}
+
+.form-message {
+    color: var(--gold);
+    min-height: 20px
+}
+
+@media(max-width:760px) {
+
+    .cart-layout,
+    .checkout-layout {
+        grid-template-columns: 1fr
+    }
+
+    .cart-summary {
+        position: static
+    }
+
+    .cart-item {
+        grid-template-columns: 85px 1fr
+    }
+
+    .cart-item>strong {
+        grid-column: 2
+    }
+
+    .cart-item img {
+        width: 85px;
+        height: 100px
+    }
+}
+
+@media(max-width:480px) {
+    .form-grid {
+        grid-template-columns: 1fr
+    }
+
+    .form-grid .wide {
+        grid-column: auto
+    }
+
+    .checkout-form {
+        padding: 18px
+    }
+}

@@ -1,0 +1,16 @@
+// Front-end-only account demo. Never use this localStorage password pattern in a real store.
+function getUser() { return JSON.parse(localStorage.getItem("auraUser") || "null"); }
+function refreshAuthNav() { const slot = document.getElementById("auth-nav"); if (!slot) return; const user = getUser(); slot.innerHTML = user ? `<span class="muted">Hi, ${user.name.split(" ")[0]}</span><button class="icon-btn" id="logout-btn">Logout</button>` : '<a class="login-nav" href="login.html">Login</a>'; }
+document.addEventListener("click", e => { if (e.target.id === "logout-btn") { localStorage.removeItem("auraUser"); refreshAuthNav(); alert("You have logged out."); } });
+document.addEventListener("DOMContentLoaded", () => {
+  // Checkout page requires a demo login before the customer can continue.
+  if (location.pathname.endsWith("/checkout.html") && !getUser()) {
+    alert("Please log in before checkout.");
+    location.href = "login.html";
+    return;
+  }
+  document.querySelectorAll("[data-toggle]").forEach(btn => btn.addEventListener("click", () => { const input = document.getElementById(btn.dataset.toggle); input.type = input.type === "password" ? "text" : "password"; btn.textContent = input.type === "password" ? "Show" : "Hide"; }));
+  const register = document.getElementById("register-form"); if (register) register.addEventListener("submit", e => { e.preventDefault(); const name = document.getElementById("register-name").value.trim(), email = document.getElementById("register-email").value.trim(), mobile = document.getElementById("register-mobile").value, password = document.getElementById("register-password").value, error = document.getElementById("register-error"); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { error.textContent = "Enter a valid email address."; return; } if (!/^[0-9]{10}$/.test(mobile)) { error.textContent = "Enter a valid 10-digit mobile number."; return; } if (password.length < 6) { error.textContent = "Password must contain at least 6 characters."; return; } localStorage.setItem("auraDemoAccount", JSON.stringify({ name, email, mobile, password })); localStorage.setItem("auraUser", JSON.stringify({ name, email })); location.href = "index.html"; });
+  const login = document.getElementById("login-form"); if (login) login.addEventListener("submit", e => { e.preventDefault(); const email = document.getElementById("login-email").value.trim(), password = document.getElementById("login-password").value, error = document.getElementById("login-error"), account = JSON.parse(localStorage.getItem("auraDemoAccount") || "null"); if (!account || account.email !== email || account.password !== password) { error.textContent = "Account not found or password is incorrect. Register first."; return; } localStorage.setItem("auraUser", JSON.stringify({ name: account.name, email })); location.href = "index.html"; });
+  const contact = document.getElementById("contact-form"); if (contact) contact.addEventListener("submit", e => { e.preventDefault(); const mobile = document.getElementById("contact-mobile").value; if (!/^[0-9]{10}$/.test(mobile)) { document.getElementById("contact-feedback").textContent = "Enter a valid 10-digit mobile number."; return; } document.getElementById("contact-feedback").textContent = "Thank you! Your demo message has been recorded."; contact.reset(); });
+});

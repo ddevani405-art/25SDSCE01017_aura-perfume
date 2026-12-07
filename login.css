@@ -1,0 +1,91 @@
+.auth-wrap {
+    min-height: 65vh;
+    padding: 70px 20px;
+    display: grid;
+    place-items: center
+}
+
+.auth-card {
+    width: min(100%, 470px);
+    background: var(--surface);
+    padding: 42px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    border-radius: 4px
+}
+
+.auth-card h1 {
+    font-size: 2.5rem;
+    margin: 8px 0 12px
+}
+
+.auth-card label,
+.checkout-form label {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0;
+    font-size: .88rem
+}
+
+.auth-card input,
+.auth-card textarea,
+.checkout-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    border-radius: 2px
+}
+
+.auth-card input:focus,
+.checkout-form input:focus {
+    border-color: var(--gold)
+}
+
+.password-wrap {
+    display: flex;
+    position: relative
+}
+
+.password-wrap input {
+    padding-right: 65px
+}
+
+.show-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: none;
+    color: var(--gold);
+    cursor: pointer
+}
+
+.full-btn {
+    width: 100%;
+    margin-top: 10px
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: .9rem
+}
+
+.auth-switch a {
+    color: var(--gold)
+}
+
+.form-error {
+    color: #c34c43;
+    font-size: .85rem;
+    min-height: 18px
+}
+
+.small {
+    font-size: .8rem
+}

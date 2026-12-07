@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | AURA PERFUMES</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+    <div id="site-header"></div>
+    <main class="page-main">
+        <section class="page-title">
+            <p class="eyebrow">ALMOST YOURS</p>
+            <h1>Checkout</h1>
+        </section>
+        <section class="section checkout-layout">
+            <form id="checkout-form" class="checkout-form">
+                <h2>Delivery details</h2>
+                <div class="form-grid"><label>Customer name<input id="customer-name" required></label><label>Email<input
+                            id="customer-email" type="email" required></label><label class="wide">Address<input
+                            id="customer-address" required></label><label>City<input id="customer-city"
+                            required></label><label>State<input id="customer-state" required></label><label>PIN
+                        code<input id="customer-pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+                            required></label><label>Mobile number<input id="customer-mobile" inputmode="numeric"
+                            pattern="[0-9]{10}" maxlength="10" required></label></div>
+                <p class="muted small">Demo checkout only. No payment or card details are collected.</p><button
+                    class="btn btn-gold">Place demo order</button>
+                <p id="checkout-message" class="form-message"></p>
+            </form>
+            <aside id="checkout-summary" class="cart-summary"></aside>
+        </section>
+    </main>
+    <div id="site-footer"></div>
+    <script src="JS/cart.js"></script>
+    <script src="JS/auth.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+
+</html>
